@@ -1,48 +1,337 @@
+
 {% extends 'base.html' %}
 
 {% block title %}Home | Albert David Pharmaceuticals{% endblock %}
 
 {% block content %}
 
+<style>
+:root {
+    --primary: #176b55;
+    --dark: #104638;
+    --light: #edf6f1;
+    --text: #263a32;
+}
+
+body {
+    color: var(--text);
+}
+
+/* HERO */
+
+.hero-section {
+    position: relative;
+    min-height: 610px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(8, 48, 38, .94), rgba(12, 65, 50, .78)),
+        url("https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=2000&q=90");
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.hero-content {
+    padding: 100px 0;
+    max-width: 700px;
+}
+
+.hero-label {
+    display: inline-block;
+    color: #b9e9d1;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.hero-section h1 {
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.hero-section h1 span {
+    color: #a9e2c5;
+}
+
+.hero-section p {
+    color: #e1eee8;
+    font-size: 17px;
+    line-height: 1.9;
+    max-width: 590px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.btn-main {
+    background: #fff;
+    color: var(--primary);
+    padding: 14px 28px;
+    border-radius: 5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.btn-main:hover {
+    background: #dff3e8;
+    color: var(--dark);
+}
+
+.btn-outline-main {
+    border: 1px solid white;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn-outline-main:hover {
+    background: white;
+    color: var(--primary);
+}
+
+/* COMMON */
+
+.section-padding {
+    padding: 90px 0;
+}
+
+.section-heading {
+    max-width: 720px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.section-heading span {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 37px;
+    font-weight: 800;
+    color: var(--dark);
+    margin: 14px 0;
+}
+
+.section-heading p {
+    color: #718078;
+    line-height: 1.8;
+}
+
+/* ABOUT */
+
+.about-image {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.about-content {
+    padding: 25px 15px 25px 35px;
+}
+
+.about-content h2 {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--dark);
+    margin: 15px 0;
+}
+
+.about-content p {
+    color: #6d7c74;
+    line-height: 1.9;
+}
+
+.about-label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* FEATURE CARDS */
+
+.light-section {
+    background: #f4f8f5;
+}
+
+.info-card {
+    height: 100%;
+    background: white;
+    padding: 35px 28px;
+    border-radius: 9px;
+    border: 1px solid #e5eee8;
+    transition: .3s;
+}
+
+.info-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(20, 70, 50, .09);
+}
+
+.card-number {
+    color: #9bcbb0;
+    font-size: 35px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.info-card h4 {
+    color: var(--dark);
+    font-weight: 700;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.info-card p {
+    color: #75827b;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+/* IMAGE BANNER */
+
+.image-banner {
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(rgba(9, 65, 48, .84), rgba(9, 65, 48, .84)),
+        url("https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1800&q=85");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+}
+
+.image-banner h2 {
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.image-banner p {
+    color: #e0eee7;
+    line-height: 1.8;
+}
+
+/* DISTRIBUTOR */
+
+.distributor-box {
+    padding: 55px 30px;
+    background: white;
+    border: 1px solid #e5eee8;
+    border-radius: 10px;
+}
+
+/* CONTACT */
+
+.contact-section {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 85px 15px;
+}
+
+.contact-section h2 {
+    font-size: 38px;
+    font-weight: 800;
+    margin: 15px 0;
+}
+
+.contact-section p {
+    color: #d6e8df;
+    line-height: 1.8;
+}
+
+.contact-section .btn {
+    padding: 14px 30px;
+    font-weight: 700;
+    border-radius: 5px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 550px;
+        background-position: 60% center;
+    }
+
+    .hero-content {
+        padding: 75px 12px;
+    }
+
+    .hero-section h1 {
+        font-size: 39px;
+    }
+
+    .section-padding {
+        padding: 65px 0;
+    }
+
+    .section-heading h2,
+    .about-content h2,
+    .image-banner h2,
+    .contact-section h2 {
+        font-size: 29px;
+    }
+
+    .about-content {
+        padding: 35px 5px 0;
+    }
+
+    .about-image {
+        height: 280px;
+    }
+}
+</style>
+
+
 <!-- HERO SECTION -->
+
 <section class="hero-section">
     <div class="container">
-        <div class="row align-items-center min-vh-hero">
+        <div class="hero-content">
 
-            <div class="col-lg-7">
-                <span class="hero-label">ALBERT DAVID PHARMACEUTICALS</span>
+            <span class="hero-label">
+                ALBERT DAVID PHARMACEUTICALS
+            </span>
 
-                <h1>
-                    Advancing Healthcare Through
-                    <span>Pharmaceutical Excellence.</span>
-                </h1>
+            <h1>
+                Advancing Healthcare Through
+                <span>Pharmaceutical Excellence.</span>
+            </h1>
 
-                <p>
-                    Explore pharmaceutical products, healthcare services
-                    and company information through our centralized
-                    pharmaceutical information platform.
-                </p>
+            <p>
+                Discover pharmaceutical products, healthcare services
+                and company information through a centralized platform
+                designed to connect customers and distributors.
+            </p>
 
-                <div class="mt-4">
-                    <a href="#products" class="btn btn-primary btn-lg me-2">
-                        Explore Products
-                    </a>
+            <div class="hero-buttons">
+                <a href="#products" class="btn-main">
+                    Explore Products
+                </a>
 
-                    <a href="#about" class="btn btn-outline-light btn-lg">
-                        Discover More
-                    </a>
-                </div>
-            </div>
-
-            <div class="col-lg-5 mt-5 mt-lg-0">
-                <div class="hero-card">
-                    <div class="hero-card-icon">+</div>
-                    <h3>Healthcare Information</h3>
-                    <p>
-                        Access pharmaceutical product details,
-                        services and business information in one place.
-                    </p>
-                </div>
+                <a href="#about" class="btn-outline-main">
+                    Discover Our Company
+                </a>
             </div>
 
         </div>
@@ -51,157 +340,222 @@
 
 
 <!-- ABOUT SECTION -->
+
 <section class="section-padding" id="about">
     <div class="container">
-        <div class="section-heading text-center">
-            <span>ABOUT OUR PLATFORM</span>
-            <h2>Welcome to Albert David</h2>
-            <p>
-                A centralized platform for pharmaceutical information
-                and communication.
-            </p>
-        </div>
 
-        <div class="row align-items-center mt-5">
+        <div class="row align-items-center">
+
             <div class="col-lg-6">
-                <h3>Connecting Healthcare and Information</h3>
-
-                <p>
-                    Albert David is a web-based Pharmaceutical Information
-                    and Management System developed using Python and Django.
-                </p>
-
-                <p>
-                    The platform helps customers explore pharmaceutical
-                    products and healthcare services, submit enquiries,
-                    and access relevant company information.
-                </p>
+                <img
+                    src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1000&q=85"
+                    alt="Healthcare and pharmaceutical professionals"
+                    class="about-image"
+                >
             </div>
 
             <div class="col-lg-6">
-                <div class="about-card">
-                    <h4>Our Platform</h4>
+                <div class="about-content">
+
+                    <span class="about-label">ABOUT ALBERT DAVID</span>
+
+                    <h2>
+                        Connecting Healthcare With Reliable Information
+                    </h2>
+
                     <p>
-                        Product Information · Healthcare Services ·
-                        Customer Enquiries · Distributor Information
+                        Albert David is a web-based Pharmaceutical
+                        Information and Management System developed
+                        using Python and Django.
                     </p>
+
+                    <p>
+                        The platform provides information about
+                        pharmaceutical products, healthcare services
+                        and company activities. Customers can explore
+                        products and submit enquiries, while distributors
+                        can access relevant business information.
+                    </p>
+
+                    <a href="#services" class="btn btn-success px-4 py-3 mt-2">
+                        Explore Our Services
+                    </a>
+
                 </div>
             </div>
+
         </div>
+
     </div>
 </section>
 
 
-<!-- PRODUCTS SECTION -->
+<!-- PRODUCTS -->
+
 <section class="section-padding light-section" id="products">
     <div class="container">
 
-        <div class="section-heading text-center">
-            <span>OUR PRODUCTS</span>
-            <h2>Pharmaceutical Products</h2>
-            <p>Explore pharmaceutical product information.</p>
+        <div class="section-heading">
+            <span>OUR PHARMACEUTICAL RANGE</span>
+            <h2>Explore Our Products</h2>
+            <p>
+                Access pharmaceutical product information
+                through our centralized platform.
+            </p>
         </div>
 
-        <div class="row mt-5">
-            <div class="col-md-4 mb-4">
+        <div class="row g-4">
+
+            <div class="col-md-4">
                 <div class="info-card">
+                    <div class="card-number">01</div>
                     <h4>Product Information</h4>
                     <p>
-                        Explore details and information about
+                        Explore pharmaceutical product descriptions
+                        and relevant information.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="card-number">02</div>
+                    <h4>Product Categories</h4>
+                    <p>
+                        Discover organized pharmaceutical
+                        product categories.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="card-number">03</div>
+                    <h4>Product Details</h4>
+                    <p>
+                        Access relevant details about
                         pharmaceutical products.
                     </p>
                 </div>
             </div>
 
-            <div class="col-md-4 mb-4">
-                <div class="info-card">
-                    <h4>Product Categories</h4>
-                    <p>
-                        Discover products through organized
-                        pharmaceutical categories.
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-md-4 mb-4">
-                <div class="info-card">
-                    <h4>Product Details</h4>
-                    <p>
-                        Access relevant information about
-                        available pharmaceutical products.
-                    </p>
-                </div>
-            </div>
         </div>
-
     </div>
 </section>
 
 
-<!-- SERVICES SECTION -->
+<!-- SERVICES -->
+
 <section class="section-padding" id="services">
     <div class="container">
 
-        <div class="section-heading text-center">
-            <span>WHAT WE PROVIDE</span>
-            <h2>Our Services</h2>
-            <p>Information and communication through one platform.</p>
-        </div>
-
-        <div class="row mt-5">
-            <div class="col-md-4 mb-4">
-                <div class="info-card">
-                    <h4>Healthcare Information</h4>
-                    <p>Access relevant healthcare and pharmaceutical information.</p>
-                </div>
-            </div>
-
-            <div class="col-md-4 mb-4">
-                <div class="info-card">
-                    <h4>Customer Support</h4>
-                    <p>Submit enquiries and communicate with the company.</p>
-                </div>
-            </div>
-
-            <div class="col-md-4 mb-4">
-                <div class="info-card">
-                    <h4>Business Information</h4>
-                    <p>Access relevant distributor and company information.</p>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-
-<!-- DISTRIBUTORS SECTION -->
-<section class="section-padding light-section" id="distributors">
-    <div class="container text-center">
         <div class="section-heading">
-            <span>BUSINESS NETWORK</span>
-            <h2>Distributor Information</h2>
+            <span>OUR SERVICES</span>
+            <h2>Information & Communication</h2>
             <p>
-                A centralized place for relevant pharmaceutical
-                distributor and business information.
+                Providing a centralized platform for
+                pharmaceutical information and communication.
             </p>
         </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="card-number">01</div>
+                    <h4>Healthcare Information</h4>
+                    <p>
+                        Explore relevant pharmaceutical
+                        and healthcare information.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="card-number">02</div>
+                    <h4>Customer Enquiries</h4>
+                    <p>
+                        Submit product-related enquiries
+                        and communicate with the company.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <div class="card-number">03</div>
+                    <h4>Business Information</h4>
+                    <p>
+                        Access relevant distributor
+                        and company information.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
     </div>
 </section>
 
 
-<!-- CONTACT SECTION -->
-<section class="contact-section section-padding" id="contact">
-    <div class="container text-center">
-        <span>GET IN TOUCH</span>
+<!-- IMAGE BANNER -->
+
+<section class="image-banner">
+    <div class="container">
+        <h2>Committed to Better Healthcare Information</h2>
+
+        <p class="mt-3">
+            Bringing pharmaceutical products, services and
+            business information together on one platform.
+        </p>
+    </div>
+</section>
+
+
+<!-- DISTRIBUTORS -->
+
+<section class="section-padding light-section" id="distributors">
+    <div class="container">
+
+        <div class="distributor-box text-center">
+
+            <div class="section-heading mb-0">
+                <span>OUR BUSINESS NETWORK</span>
+
+                <h2>Distributor Information</h2>
+
+                <p>
+                    A centralized platform where distributors
+                    can access relevant pharmaceutical product
+                    and business information.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact-section" id="contact">
+    <div class="container">
+
+        <span class="hero-label">GET IN TOUCH</span>
+
         <h2>Have a Pharmaceutical Enquiry?</h2>
+
         <p>
-            Contact us for product information and business enquiries.
+            Connect with us for pharmaceutical product
+            information and business enquiries.
         </p>
 
-        <a href="mailto:info@example.com" class="btn btn-light btn-lg mt-3">
-            Send an Enquiry
+        <a href="#contact" class="btn btn-light mt-3">
+            Contact Us
         </a>
+
     </div>
 </section>
 
